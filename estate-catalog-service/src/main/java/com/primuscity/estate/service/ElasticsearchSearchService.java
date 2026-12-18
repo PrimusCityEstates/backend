@@ -3,7 +3,7 @@ package com.primuscity.estate.service;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
-public record SearchResultItem(
+record SearchResultItem(
     String id,
     String type, // "ESTATE", "LEGAL_TITLE", "COURSE_SYLLABUS"
     String title,

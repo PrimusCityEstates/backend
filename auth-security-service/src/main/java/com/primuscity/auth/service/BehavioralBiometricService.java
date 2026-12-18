@@ -3,7 +3,7 @@ package com.primuscity.auth.service;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
-public record BehavioralData(
+record BehavioralData(
     List<Long> keystrokeDwellTimesMs,   // Time key was held down
     List<Long> keystrokeFlightTimesMs,  // Time between keystrokes
     double mouseLinearityScore,         // 0.0 = curved human mouse, 1.0 = instant bot straight line
@@ -11,7 +11,7 @@ public record BehavioralData(
     String clientIpAddress
 ) {}
 
-public record BiometricAnalysisResult(
+record BiometricAnalysisResult(
     double riskScore,
     boolean isBotDetected,
     boolean requiresMfa,

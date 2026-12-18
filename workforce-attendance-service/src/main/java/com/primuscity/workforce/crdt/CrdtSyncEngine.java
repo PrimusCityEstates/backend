@@ -4,7 +4,7 @@ import org.springframework.stereotype.Service;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-public record CrdtStateVector(
+record CrdtStateVector(
     String elementId,
     long timestampLww, // Last-Write-Wins Register timestamp
     String value
