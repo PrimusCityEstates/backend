@@ -12,18 +12,7 @@
     </parent>
 
     <artifactId>estate-catalog-service</artifactId>
-    <name>Estate Catalog, Elasticsearch &amp; Spring AI Service</name>
-
-    <repositories>
-        <repository>
-            <id>spring-milestones</id>
-            <name>Spring Milestones</name>
-            <url>https://repo.spring.io/milestone</url>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </repository>
-    </repositories>
+    <name>Estate Catalog, Elasticsearch &amp; Search Service</name>
 
     <dependencies>
         <dependency>
@@ -37,11 +26,6 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-redis</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.ai</groupId>
-            <artifactId>spring-ai-openai-starter</artifactId>
-            <version>1.0.0-M4</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
