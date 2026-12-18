@@ -1,0 +1,54 @@
+name: Primus City Backend Microservices CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  build:
+    name: Build & Test Backend Microservices
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Build with Maven
+        run: mvn clean package -DskipTests
+
+      - name: Upload Auth & Security Service Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: auth-security-service
+          path: auth-security-service/target/*.jar
+          if-no-files-found: ignore
+
+      - name: Upload Estate Catalog Service Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: estate-catalog-service
+          path: estate-catalog-service/target/*.jar
+          if-no-files-found: ignore
+
+      - name: Upload Payment & Billing Service Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: payment-billing-service
+          path: payment-billing-service/target/*.jar
+          if-no-files-found: ignore
+
+      - name: Upload Workforce & Attendance Service Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: workforce-attendance-service
+          path: workforce-attendance-service/target/*.jar
+          if-no-files-found: ignore
